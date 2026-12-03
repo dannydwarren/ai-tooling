@@ -37,7 +37,7 @@ an earlier step fails.
 ## Running it
 
 ```bash
-H={{USER_HOME_SLASH}}/.claude/skills/dotnet-monolith-manual-testing
+H={{CLAUDE_HOME_SLASH}}/skills/dotnet-monolith-manual-testing
 DM_RUN_ID=<id> bash $H/run-and-analyze.sh
 ```
 
