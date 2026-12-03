@@ -11,6 +11,9 @@
     "additionalDirectories": [
       "{{USER_HOME_JSON}}\\.jobnimbus"
     ],
+    "deny": [
+      "Read(~/.jobnimbus/creds/**)"
+    ],
     "allow": [
       "Bash(git push *)",
       "Bash(gh pr create *)"
@@ -26,9 +29,6 @@
       "Bash(git push *-f *master*)",
       "Bash(git push *master* -f*)",
       "Bash(git push *+master*)"
-    ],
-    "deny": [
-      "Read(~/.jobnimbus/creds/**)"
     ]
   },
   "autoMode": {
