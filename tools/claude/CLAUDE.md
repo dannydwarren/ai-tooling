@@ -194,11 +194,9 @@ The user will check `wip.md` to see active work. Resumption steps:
 1. `cd` to the working directory listed in the entry
 2. Run `claude -c` to continue the most recent session in that directory
 
-## Decisions in Research and Design Docs
-- Before fanning a decision out to docs, tickets or other agents, verify every statement it makes about code behaviour (access rules, writers and readers of a field, events, defaults, pipeline steps) against the source, using the `verify-decision-against-code` skill. Docs that agree with each other prove nothing when the decision itself misstates the code.
-- After recording a decision, search every ID, field and rule it affects, including paraphrases, across the docs and update each hit in the same pass. One phrase is not enough; the same rule is written in different words across docs.
-- When several agents edit docs in parallel, assign each cross-cutting rule to one writer. The others cite that rule instead of restating it.
-- Before pushing a doc PR, run the `markdown-preflight` skill.
+## Skill Routing
+Load the named skill before starting the work; do not wait for it to activate on its own.
+- Recording a decision in research or design docs, fanning a decision out to docs, tickets or agents, or preparing a research or design doc PR: `research-doc-decisions`.
 
 ## Global Instructions Loaded (always the last section)
 - Always announce when global instructions are loaded to prove they are in use
