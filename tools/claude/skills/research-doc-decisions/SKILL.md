@@ -13,8 +13,10 @@ Verify every statement the decision makes about code behaviour (access rules, wr
 
 ## While propagating it
 
-- Search every ID, field and rule the decision affects across the docs, with the exact identifiers and with paraphrases, and read the section around each hit. Update every hit in the same pass. One phrase is not enough: the same rule is written in different words across docs.
+- Recording a decision is more than filling its Decision line. The decision's own plain-language, options and recommendation lines change with it, as do contract sections, plans, sibling docs, error codes and tracking files. Only dated iteration and change logs keep their wording.
+- Search every ID, field, value and rule the decision affects across the docs, with the exact identifiers and with paraphrases, and read the section around each hit. Update every hit in the same pass. One phrase is not enough: the same rule is written in different words across docs.
 - When several agents edit docs in parallel, assign each cross-cutting rule to one writer. The others cite that rule instead of restating it.
+- An agent doing the propagation returns the hits it left unchanged, each with its reason. Check that list before reporting the decision applied.
 
 ## Before pushing
 
