@@ -23,6 +23,24 @@ Instead of `2>nul`, commands should use `2>/dev/null` - the proper null device f
 - No unnecessary acknowledgments of previous messages
 - When a task is complete, state completion concisely without celebratory language
 
+## Identifiers and Abbreviations
+When presenting details for me to understand or decide on:
+- Expand every abbreviation on first use: "CWD (Contract Working Decision)".
+- Pair every identifier (CWD-1, R-03, BR-18, §10c, ticket ids) with a plain-language summary of what it says or decides. Keep the id for referencing; never let it stand alone.
+- Resolve references fully: if an id points to another id or section, summarize that too instead of passing along more ids.
+- Read the source before summarizing an id; never paraphrase from memory or the id's name.
+- When a term recurs, define it once in a short glossary at the top instead of repeating it.
+- Give every row of a table (and every item of a list) I'm reviewing a short ID in its first column so I can reference it ("drop M4"). Use a prefix unique to that table so IDs never collide within a document (M1…, D1…). Keep IDs stable across revisions: don't renumber when rows are added, removed or reordered; new rows take the next unused number. A row already identified by a single existing ID (e.g. one ticket ID) needs no extra ID; that ID is the reference.
+
+## Presenting Decisions
+When I need to make a decision:
+- State the decision as one plain question first: "Should new contacts store empty fields as absent or as zeros?"
+- List each option with its consequence: what changes, who or what is affected, and the cost.
+- Give a recommendation and the main reason for it.
+- Say what the decision unblocks, and what is waiting on it.
+- Say whether it is easy to reverse later, and what reversing would cost.
+- One decision per item; don't bundle unrelated calls into one question.
+
 ## Code Comments
 - NEVER add code comments unless explicitly requested by the user
 - Keep code clean and comment-free by default
@@ -175,6 +193,10 @@ When the user says "log enablement: <description>" (or similar), the work is alr
 The user will check `wip.md` to see active work. Resumption steps:
 1. `cd` to the working directory listed in the entry
 2. Run `claude -c` to continue the most recent session in that directory
+
+## Skill Routing
+Load the named skill before starting the work; do not wait for it to activate on its own.
+- Recording a decision in research or design docs, fanning a decision out to docs, tickets or agents, or preparing a research or design doc PR: `research-doc-decisions`.
 
 ## Global Instructions Loaded (always the last section)
 - Always announce when global instructions are loaded to prove they are in use
