@@ -43,6 +43,9 @@ npm run claude:memory:restore  # decrypt and restore onto a machine
 npm run claude:memory:capture  # capture only, to tools/claude/memory/ (gitignored), if you want to read it first
 ```
 
+Capture mirrors the machine: a memory file deleted from `~/.claude/projects/*/memory` is removed from
+the capture too, so the next backup no longer seals it.
+
 `tools/claude/memory/` is gitignored. The only thing that ever enters git is
 `memory.sealed.json`: AES-256-GCM, key derived with scrypt (N=2^15, r=8), random salt and IV per
 seal, authentication tag verified on open so tampering fails loudly rather than silently.
