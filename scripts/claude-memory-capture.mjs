@@ -40,9 +40,46 @@ export function plan(sources = memorySources()) {
   return items;
 }
 
+const key = (project, file) => {
+  const rel = `${project}/${file}`;
+  return process.platform === 'win32' ? rel.toLowerCase() : rel;
+};
+
+export function staleFiles(items, target = TARGET) {
+  if (!fs.existsSync(target)) return [];
+  const live = new Set(items.map((i) => key(i.project, path.basename(i.destFile))));
+  const stale = [];
+  for (const project of fs.readdirSync(target, { withFileTypes: true })) {
+    if (!project.isDirectory()) continue;
+    const dir = path.join(target, project.name);
+    for (const file of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!file.isFile() || !file.name.endsWith('.md')) continue;
+      if (!live.has(key(project.name, file.name))) {
+        stale.push({ rel: `${project.name}/${file.name}`, file: path.join(dir, file.name) });
+      }
+    }
+  }
+  return stale;
+}
+
+function removeEmptyProjects(target = TARGET) {
+  if (!fs.existsSync(target)) return;
+  for (const project of fs.readdirSync(target, { withFileTypes: true })) {
+    if (!project.isDirectory()) continue;
+    const dir = path.join(target, project.name);
+    if (fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
+  }
+}
+
 function main({ check = process.argv.includes('--check') } = {}) {
   const items = plan();
   const changes = [];
+
+  for (const stale of staleFiles(items)) {
+    changes.push(`remove ${path.relative(REPO_ROOT, stale.file)}`);
+    if (!check) fs.rmSync(stale.file);
+  }
+  if (!check) removeEmptyProjects();
 
   for (const item of items) {
     const text = readText(item.srcFile);
