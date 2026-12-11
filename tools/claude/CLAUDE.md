@@ -83,10 +83,11 @@ This rule covers files Claude creates on its own initiative — captured API res
 
 - **PR walkthroughs are disposable.** A walkthrough exists to get a specific PR reviewed. Once that work is closed out it has no further use, so it gets deleted rather than left in the gallery.
 - **Delete on the explicit close command** — the same trigger as the Work Tracking close ("close up", "clean up", "wrap up", "the work is done/finished"). A merged PR alone is not the trigger.
-- **Claude cannot delete an artifact itself.** The Artifact tool has no delete action, and `/artifacts` only lists, opens, copies, and attaches. So at cleanup Claude must:
+- **Claude deletes them with the Artifact tool, after one confirmation.** At cleanup Claude must:
   1. Delete the local source under `tmp/pr-walkthrough/` (the `.diff`, `.notes.json`, and `.html`).
-  2. List every artifact published for the work, with title and URL, and state plainly that they need deleting at <https://claude.ai/code/artifacts>.
-  - If admin credentials are available, `DELETE /v1/compliance/code/artifacts/{artifact_id}` (Compliance API) does it without the UI. Don't assume those credentials exist.
+  2. Find every artifact published in the session (`action: "list"` if the URLs aren't in the session) and present them as one list, each with title, URL, and whether it will be deleted or kept. Ask once for confirmation of the whole list.
+  3. On confirmation, delete each listed for deletion with `action: "delete"` and its `url`, without asking again per artifact.
+  4. Report each deleted artifact by title. If a delete is refused or fails, give its title and URL and say it needs deleting at <https://claude.ai/code/artifacts>.
 - **Never record an artifact URL in `wip.md` history as a durable reference.** It is being deleted; cite the PR instead.
 - Anything published that is *not* a PR walkthrough — a design doc, a report someone else still needs — is kept unless the developer says otherwise. Ask rather than guess.
 
